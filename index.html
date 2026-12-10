@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#071725" />
+    <title>Baseball Career</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Baseball Career home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>BASEBALL <b>CAREER</b></span>
+      </a>
+      <div class="topbar-right">
+        <span class="season-label"><span class="live-dot"></span> ROOKIE SEASON · GAME 01</span>
+        <button class="reset-link" id="new-game" type="button">New game <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="player-strip" aria-label="Player profile">
+        <div class="player-card">
+          <div class="player-avatar" aria-hidden="true"><span>AR</span><i>★</i></div>
+          <div class="player-details">
+            <div class="eyebrow">YOUR PLAYER <span class="eyebrow-rule"></span></div>
+            <h1>Alex <strong>Romero</strong></h1>
+            <p>CF <span>·</span> #27 <span>·</span> Rookie</p>
+          </div>
+        </div>
+        <div class="career-stats" aria-label="Career stats">
+          <div class="stat"><span class="stat-label">AVG</span><strong id="stat-avg">.000</strong></div>
+          <div class="stat"><span class="stat-label">HR</span><strong id="stat-hr">00</strong></div>
+          <div class="stat"><span class="stat-label">RBI</span><strong id="stat-rbi">00</strong></div>
+          <div class="stat"><span class="stat-label">ERA</span><strong id="stat-era">0.00</strong></div>
+        </div>
+      </section>
+
+      <section class="game-card" aria-label="Baseball game">
+        <div class="game-heading">
+          <div>
+            <div class="eyebrow">OPENING DAY <span class="heading-divider">/</span> HARBOR PARK</div>
+            <h2>Make your <em>moment.</em></h2>
+          </div>
+          <div class="game-status"><span class="live-dot"></span><span id="game-status">LIVE GAME</span></div>
+        </div>
+
+        <div class="stadium-scene" aria-label="Night game at Harbor Park">
+          <div class="night-sky"></div>
+          <div class="light-bank light-left"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="light-bank light-right"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="upper-stands"></div>
+          <div class="scoreboard" aria-label="Scoreboard">
+            <div class="scoreboard-top"><span>HARBOR PARK</span><span class="board-live"><i></i> LIVE</span></div>
+            <div class="score-grid">
+              <div class="score-team"><span class="team-token away-token">A</span><span>VISITORS</span><strong id="away-score">0</strong></div>
+              <div class="score-team"><span class="team-token home-token">H</span><span>HARBOR</span><strong id="home-score">0</strong></div>
+            </div>
+            <div class="scoreboard-bottom"><span id="inning-label">TOP 1</span><span class="board-count">B <b id="board-balls">0</b> <span>·</span> S <b id="board-strikes">0</b> <span>·</span> O <b id="board-outs">0</b></span></div>
+          </div>
+          <div class="crowd crowd-back"></div>
+          <div class="crowd crowd-front"></div>
+          <div class="field-wall"><span>HARBOR PARK</span><span>PLAY BALL</span><span>HARBOR PARK</span></div>
+          <div class="field-grass"></div>
+          <div class="infield-dirt"></div>
+          <div class="diamond" aria-hidden="true">
+            <div class="base base-home"></div><div class="base base-first" id="base-first"></div><div class="base base-second" id="base-second"></div><div class="base base-third" id="base-third"></div>
+            <div class="mound"></div>
+          </div>
+          <div class="scene-caption"><span class="caption-line"></span><span id="scene-caption">THE LIGHTS ARE ON. THE SEASON STARTS NOW.</span><span class="caption-line"></span></div>
+        </div>
+
+        <div class="at-bat-bar">
+          <div class="matchup">
+            <div class="matchup-label" id="matchup-label">AT BAT</div>
+            <div class="matchup-line"><strong id="batter-name">A. ROMERO</strong><span class="matchup-vs">VS</span><span id="opponent-name">J. CARTER · P</span></div>
+          </div>
+          <div class="count-circles" aria-label="Current count">
+            <div class="count-group"><span>BALLS</span><div id="ball-lights" class="lights balls"><i></i><i></i><i></i></div></div>
+            <div class="count-group"><span>STRIKES</span><div id="strike-lights" class="lights strikes"><i></i><i></i></div></div>
+            <div class="count-group"><span>OUTS</span><div id="out-lights" class="lights outs"><i></i><i></i></div></div>
+          </div>
+          <div class="bases-indicator" aria-label="Runners on base">
+            <span class="bases-label">BASES</span>
+            <div class="mini-diamond"><i class="mini-base second" id="mini-second"></i><i class="mini-base first" id="mini-first"></i><i class="mini-base third" id="mini-third"></i></div>
+          </div>
+        </div>
+
+        <div class="play-area">
+          <div class="play-copy">
+            <span class="play-kicker" id="play-kicker">YOUR TURN</span>
+            <h3 id="play-title">Read the pitch.</h3>
+            <p id="play-description" aria-live="polite">The pitcher is set. Choose when to swing, or wait for a better pitch.</p>
+          </div>
+          <div class="controls" id="controls" aria-label="Game controls"></div>
+        </div>
+        <div class="play-by-play" id="play-by-play" aria-live="polite"><span class="pbp-icon">✦</span><span>First pitch coming up. Set your timing, rookie.</span></div>
+      </section>
+
+      <footer class="page-footer"><span>PLAY SMART. PLAY BOLD.</span><span>YOUR CAREER STARTS HERE <b>⚾</b></span></footer>
+    </main>
+  </body>
+</html>
