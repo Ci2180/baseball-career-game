@@ -26,10 +26,11 @@
     <main class="page-shell">
       <section class="player-strip" aria-label="Player profile">
         <div class="player-card">
-          <div class="player-avatar" aria-hidden="true"><span>AR</span><i>★</i></div>
+          <div class="player-avatar" aria-hidden="true"><span id="player-initials">AR</span><i>★</i></div>
           <div class="player-details">
-            <div class="eyebrow">YOUR PLAYER <span class="eyebrow-rule"></span></div>
-            <h1>Alex <strong>Romero</strong></h1>
+            <div class="eyebrow">YOUR PLAYER · EDIT NAME <span class="eyebrow-rule"></span></div>
+            <label class="visually-hidden" for="player-name">Player name</label>
+            <h1 class="player-name-heading"><input class="player-name-input" id="player-name" type="text" value="Alex Romero" maxlength="24" autocomplete="off" /></h1>
             <p>CF <span>·</span> #27 <span>·</span> Rookie</p>
           </div>
         </div>
@@ -71,6 +72,17 @@
           <div class="diamond" aria-hidden="true">
             <div class="base base-home"></div><div class="base base-first" id="base-first"></div><div class="base base-second" id="base-second"></div><div class="base base-third" id="base-third"></div>
             <div class="mound"></div>
+            <svg class="pitcher-art" viewBox="0 0 64 88" role="img" aria-label="Pitcher winding up to throw">
+              <ellipse class="pitcher-shadow" cx="32" cy="82" rx="18" ry="4" />
+              <circle cx="33" cy="10" r="6" />
+              <path class="pitcher-body" d="M27 18 Q33 15 39 19 L43 43 L37 47 L25 44 L23 27 Z" />
+              <path class="pitcher-arm glove-arm" d="M27 22 L17 13 L12 18 L22 32" />
+              <path class="pitcher-arm throw-arm" d="M39 22 L49 12 L54 15 L47 31" />
+              <path class="pitcher-leg" d="M27 43 L19 61 L12 73 L18 76 L29 64 L35 49 Z" />
+              <path class="pitcher-leg" d="M37 44 L43 60 L51 71 L46 76 L35 66 L29 49 Z" />
+              <circle class="pitcher-ball" cx="55" cy="14" r="3" />
+            </svg>
+            <span class="pitch-flight-ball" aria-hidden="true"></span>
           </div>
           <div class="scene-caption"><span class="caption-line"></span><span id="scene-caption">THE LIGHTS ARE ON. THE SEASON STARTS NOW.</span><span class="caption-line"></span></div>
         </div>
@@ -87,7 +99,7 @@
           </div>
           <div class="bases-indicator" aria-label="Runners on base">
             <span class="bases-label">BASES</span>
-            <div class="mini-diamond"><i class="mini-base second" id="mini-second"></i><i class="mini-base first" id="mini-first"></i><i class="mini-base third" id="mini-third"></i></div>
+            <div class="mini-diamond"><i class="mini-base home" aria-label="Home plate"></i><i class="mini-base second" id="mini-second"></i><i class="mini-base first" id="mini-first"></i><i class="mini-base third" id="mini-third"></i></div>
           </div>
         </div>
 

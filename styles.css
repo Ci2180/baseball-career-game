@@ -105,3 +105,50 @@ button { color: inherit; font: inherit; }
   .play-area { padding: 16px; display: block; }.play-copy p { font-size: 10px; }.controls { min-width: 0; justify-content: flex-start; margin-top: 14px; }.game-button { min-height: 37px; padding: 0 12px; }.play-by-play { padding: 9px 16px; }.page-footer { padding: 13px 4px 0; font-size: 7px; }
 }
 @media (max-width: 400px) { .career-stats { gap: 0; }.stat { min-width: 37px; padding: 2px 5px; }.player-card { gap: 9px; }.player-avatar { width: 39px; }.bases-label { display: none; }.count-circles { gap: 7px; } }
+
+/* Presentation pass: keep the entire four-base diamond inside the stadium view. */
+.player-name-input { display: block; width: min(245px, 48vw); margin: 2px 0 0; padding: 0 0 2px; border: 0; border-bottom: 1px solid rgba(212, 243, 106, .28); border-radius: 0; outline: 0; background: transparent; color: var(--ink); font: 500 26px/1.08 "Barlow Condensed", sans-serif; letter-spacing: .015em; }
+.player-name-input:focus { border-bottom-color: var(--lime); box-shadow: 0 1px 0 var(--lime); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.stadium-scene { height: 470px; }
+.scoreboard { width: 270px; padding: 10px 14px 11px; }
+.score-grid { gap: 22px; margin: 9px 0; padding: 8px 0; }
+.score-team { font-size: 9px; }
+.score-team strong { font-size: 23px; }
+.infield-dirt { top: 250px; width: 210px; height: 210px; }
+.diamond { top: 270px; width: 140px; height: 140px; }
+.base-home { right: -5px; bottom: -5px; left: auto; top: auto; }
+.base-first { right: -5px; top: -5px; }
+.base-second { top: -5px; left: -5px; }
+.base-third { left: -5px; bottom: -5px; top: auto; }
+.mound { width: 20px; height: 20px; }
+.pitcher-art { position: absolute; z-index: 2; top: 50%; left: 50%; width: 36px; height: 52px; overflow: visible; transform: translate(-50%, -77%) rotate(-45deg); fill: #15211e; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .4)); }
+.pitcher-art .pitcher-shadow { fill: rgba(14, 29, 27, .45); }
+.pitcher-art .pitcher-body, .pitcher-art .pitcher-arm, .pitcher-art .pitcher-leg { stroke: #15211e; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.pitcher-art .pitcher-ball { fill: #f7f0d8; stroke: #ad5941; stroke-width: 1; }
+.pitch-flight-ball { position: absolute; z-index: 3; top: 50%; left: 50%; width: 7px; height: 7px; border: 1px solid #bc6548; border-radius: 50%; background: #fff4d5; opacity: 0; transform: rotate(-45deg); box-shadow: 0 0 8px rgba(255, 244, 213, .85); }
+.pitch-in-motion .pitcher-art { animation: pitcher-throw .68s ease-in-out both; }
+.pitch-in-motion .throw-arm { transform-origin: 39px 22px; animation: arm-throw .68s ease-in-out both; }
+.pitch-in-motion .pitch-flight-ball { animation: pitch-flight .62s ease-out .22s both; }
+.pitch-in-motion .pitcher-ball { animation: held-ball .68s ease-in both; }
+.mini-base.home { right: -4px; bottom: -4px; }
+.mini-base.first { top: -4px; right: -4px; }
+.mini-base.second { top: -4px; left: -4px; }
+.mini-base.third { bottom: -4px; left: -4px; }
+.mini-base { transform: rotate(-45deg); }
+@keyframes pitcher-throw { 0%, 20% { transform: translate(-50%, -77%) rotate(-45deg) rotate(-7deg); } 48% { transform: translate(-50%, -77%) rotate(-45deg) rotate(12deg); } 100% { transform: translate(-50%, -77%) rotate(-45deg) rotate(-2deg); } }
+@keyframes arm-throw { 0%, 22% { transform: rotate(0); } 48% { transform: rotate(32deg); } 100% { transform: rotate(-8deg); } }
+@keyframes held-ball { 0%, 42% { opacity: 1; } 43%, 100% { opacity: 0; } }
+@keyframes pitch-flight { 0% { opacity: 1; transform: rotate(-45deg) translate(0, 0) scale(1); } 100% { opacity: 0; transform: rotate(-45deg) translate(58px, 58px) scale(.62); } }
+@media (max-width: 700px) {
+  .stadium-scene { height: 430px; }
+  .scoreboard { width: 250px; }
+  .infield-dirt { top: 245px; width: 180px; height: 180px; }
+  .diamond { top: 266px; width: 118px; height: 118px; }
+  .pitcher-art { width: 31px; height: 47px; }
+  .mini-base.home { right: -4px; bottom: -4px; }
+  .mini-base.first { top: -4px; right: -4px; }
+  .mini-base.second { top: -4px; left: -4px; }
+  .mini-base.third { bottom: -4px; left: -4px; }
+}
+@media (max-width: 400px) { .player-name-input { width: min(200px, 49vw); font-size: 22px; } }

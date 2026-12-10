@@ -2,6 +2,42 @@
 
 const $ = (selector) => document.querySelector(selector);
 const controls = $("#controls");
+const PLAYER_SKILL = Object.freeze({ contact: 72, power: 64 });
+const TIMING_INDEX = Object.freeze({ early: 0, onTime: 1, late: 2 });
+const PITCH_TYPES = [
+  { name: "Fastball", weight: 0.52, idealTiming: "onTime", contactModifier: 0 },
+  { name: "Curveball", weight: 0.25, idealTiming: "late", contactModifier: -0.055 },
+  { name: "Changeup", weight: 0.23, idealTiming: "late", contactModifier: -0.035 },
+];
+const PITCH_LOCATIONS = [
+  { name: "middle of the zone", inZone: true, weight: 0.27, contactBase: 0.72, quality: 1, calledStrikeChance: 0.96 },
+  { name: "inside edge", inZone: true, weight: 0.14, contactBase: 0.64, quality: 0.8, calledStrikeChance: 0.83 },
+  { name: "outside edge", inZone: true, weight: 0.14, contactBase: 0.62, quality: 0.77, calledStrikeChance: 0.81 },
+  { name: "high in the zone", inZone: true, weight: 0.11, contactBase: 0.58, quality: 0.72, calledStrikeChance: 0.73 },
+  { name: "low in the zone", inZone: true, weight: 0.11, contactBase: 0.57, quality: 0.71, calledStrikeChance: 0.72 },
+  { name: "just off the plate inside", inZone: false, weight: 0.115, contactBase: 0.35, quality: 0.36, calledStrikeChance: 0.06 },
+  { name: "just off the plate away", inZone: false, weight: 0.115, contactBase: 0.32, quality: 0.33, calledStrikeChance: 0.06 },
+];
+const BATTED_BALLS = {
+  early: [
+    { name: "ground ball", weight: 0.38 },
+    { name: "fly ball", weight: 0.27 },
+    { name: "line drive", weight: 0.21 },
+    { name: "pop-up", weight: 0.14 },
+  ],
+  onTime: [
+    { name: "line drive", weight: 0.38 },
+    { name: "ground ball", weight: 0.3 },
+    { name: "fly ball", weight: 0.24 },
+    { name: "pop-up", weight: 0.08 },
+  ],
+  late: [
+    { name: "line drive", weight: 0.3 },
+    { name: "fly ball", weight: 0.29 },
+    { name: "ground ball", weight: 0.25 },
+    { name: "pop-up", weight: 0.16 },
+  ],
+};
 
 const freshGame = () => ({
   inning: 1,
@@ -14,6 +50,7 @@ const freshGame = () => ({
   bases: [false, false, false],
   waitingForSwing: false,
   pitchName: "",
+  currentPitch: null,
   stats: { atBats: 0, hits: 0, homeRuns: 0, rbi: 0, battersFaced: 0, earnedRuns: 0, inningsPitched: 0 },
 });
 
@@ -22,6 +59,40 @@ let lastCall = "First pitch coming up. Set your timing, rookie.";
 
 const random = (max) => Math.floor(Math.random() * max);
 const battingForPlayer = () => game.half === "top";
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+
+function playerNameParts() {
+  const enteredName = $("#player-name").value.trim().replace(/\s+/g, " ");
+  return (enteredName || "Your Player").split(" ");
+}
+
+function playerShortName() {
+  const parts = playerNameParts();
+  return parts.length > 1 ? `${parts[0][0]}. ${parts.slice(1).join(" ")}` : parts[0];
+}
+
+function updatePlayerIdentity() {
+  const parts = playerNameParts();
+  $("#player-initials").textContent = parts.map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+  $("#batter-name").textContent = battingForPlayer() ? playerShortName().toUpperCase() : "M. WILSON";
+}
+
+function animatePitcher() {
+  const scene = $(".stadium-scene");
+  scene.classList.remove("pitch-in-motion");
+  void scene.offsetWidth;
+  scene.classList.add("pitch-in-motion");
+}
+
+function weightedPick(options) {
+  const totalWeight = options.reduce((sum, option) => sum + option.weight, 0);
+  let target = Math.random() * totalWeight;
+  for (const option of options) {
+    target -= option.weight;
+    if (target < 0) return option;
+  }
+  return options[options.length - 1];
+}
 
 function setMessage(title, description, call) {
   $("#play-title").textContent = title;
@@ -44,7 +115,10 @@ function button(label, action, className = "") {
 function renderControls() {
   controls.replaceChildren();
   if (game.waitingForSwing) {
-    button("Swing", swing, "primary");
+    const idealTiming = game.currentPitch?.idealTiming || "onTime";
+    button("Early", () => swing("early"), idealTiming === "early" ? "primary" : "");
+    button("On time", () => swing("onTime"), idealTiming === "onTime" ? "primary" : "");
+    button("Late", () => swing("late"), idealTiming === "late" ? "primary" : "");
     button("Take pitch", takePitch);
     return;
   }
@@ -89,7 +163,7 @@ function render() {
   $("#home-score").textContent = game.home;
   $("#inning-label").textContent = `${game.half.toUpperCase()} ${game.inning}`;
   $("#matchup-label").textContent = battingForPlayer() ? "AT BAT" : "ON THE MOUND";
-  $("#batter-name").textContent = battingForPlayer() ? "A. ROMERO" : "M. WILSON";
+  updatePlayerIdentity();
   $("#opponent-name").textContent = battingForPlayer() ? "J. CARTER · P" : "J. CARTER · BAT";
   $("#play-kicker").textContent = battingForPlayer() ? "YOUR TURN" : "YOUR DEFENSE";
   $("#scene-caption").textContent = battingForPlayer() ? "AT THE PLATE · FIND YOUR PITCH" : "ON THE MOUND · HIT YOUR SPOT";
@@ -101,10 +175,15 @@ function render() {
 }
 
 function deliverPitch() {
-  const pitches = ["Fastball", "Curveball", "Changeup"];
-  game.pitchName = pitches[random(pitches.length)];
+  animatePitcher();
+  const pitchType = weightedPick(PITCH_TYPES);
+  const location = weightedPick(PITCH_LOCATIONS);
+  game.pitchName = pitchType.name;
+  game.currentPitch = { ...pitchType, location };
   game.waitingForSwing = true;
-  setMessage(`${game.pitchName}. Your call.`, "Pick your moment: swing for a hit or hold off and judge the pitch.");
+  const timingCue = pitchType.idealTiming === "late" ? "Stay back for the break." : "Be ready on time.";
+  const locationCue = location.inZone ? "It catches the zone." : "It’s just off the plate.";
+  setMessage(`${game.pitchName} · ${location.name}.`, `${locationCue} ${timingCue} Swing early, on time, late, or take it.`);
   render();
 }
 
@@ -127,18 +206,50 @@ function advanceRunner(hitBases) {
   return runs;
 }
 
+function awardWalk() {
+  let runs = 0;
+  if (game.bases[0] && game.bases[1] && game.bases[2]) runs = 1;
+  if (game.bases[0] && game.bases[1]) game.bases[2] = true;
+  if (game.bases[0]) game.bases[1] = true;
+  game.bases[0] = true;
+  if (runs) {
+    if (battingForPlayer()) {
+      game.away += 1;
+      game.stats.rbi += 1;
+    } else {
+      game.home += 1;
+      game.stats.earnedRuns += 1;
+    }
+  }
+  return runs;
+}
+
+function scoreTagUpRun() {
+  if (!game.bases[2]) return 0;
+  game.bases[2] = false;
+  if (battingForPlayer()) {
+    game.away += 1;
+    game.stats.rbi += 1;
+  } else {
+    game.home += 1;
+    game.stats.earnedRuns += 1;
+  }
+  return 1;
+}
+
 function resetCount() {
   game.balls = 0;
   game.strikes = 0;
   game.waitingForSwing = false;
   game.pitchName = "";
+  game.currentPitch = null;
 }
 
-function batterOut(reason) {
-  game.outs += 1;
-  if (!battingForPlayer()) game.stats.inningsPitched += game.outs === 3 ? 1 : 0;
+function batterOut(reason, outsOnPlay = 1) {
+  game.outs += outsOnPlay;
+  if (!battingForPlayer() && game.outs >= 3) game.stats.inningsPitched += 1;
   resetCount();
-  if (game.outs === 3) {
+  if (game.outs >= 3) {
     game.outs = 0;
     game.bases = [false, false, false];
     if (game.half === "top") {
@@ -157,12 +268,12 @@ function batterOut(reason) {
 
 function takePitch() {
   game.waitingForSwing = false;
-  const isBall = Math.random() < 0.39;
+  const pitch = game.currentPitch;
+  const isBall = Math.random() >= (pitch?.location.calledStrikeChance ?? 0.5);
   if (isBall) {
     game.balls += 1;
     if (game.balls === 4) {
-      const runs = advanceRunner(1);
-      game.stats.rbi += runs;
+      awardWalk();
       resetCount();
       setMessage("Ball four. Take your base.", "A patient plate appearance earns a walk.", "WALK · FOUR BALLS");
     } else {
@@ -180,37 +291,111 @@ function takePitch() {
   render();
 }
 
-function swing() {
-  game.waitingForSwing = false;
+function timingDistance(timing, idealTiming) {
+  return Math.abs(TIMING_INDEX[timing] - TIMING_INDEX[idealTiming]);
+}
+
+function chooseHitBases(battedBall) {
+  const powerBonus = clamp((PLAYER_SKILL.power - 60) * 0.0025, -0.05, 0.08);
   const roll = Math.random();
-  if (roll < 0.36) {
-    game.strikes += 1;
-    if (game.strikes >= 3) {
-      game.stats.atBats += 1;
-      batterOut(`${game.pitchName.toUpperCase()} · SWINGING STRIKE THREE`);
-      return;
-    }
-    setMessage("Swing and a miss.", `${game.strikes} ${game.strikes === 1 ? "strike" : "strikes"}. Watch the next one.`, `${game.pitchName.toUpperCase()} · SWING AND MISS`);
-  } else if (roll < 0.52) {
-    game.strikes += 1;
-    setMessage("Foul ball.", "You got a piece of it. The count moves to the next pitch.", `${game.pitchName.toUpperCase()} · FOUL BALL`);
-  } else {
-    const hitRoll = Math.random();
-    const hitBases = hitRoll < 0.04 ? 4 : hitRoll < 0.12 ? 3 : hitRoll < 0.37 ? 2 : 1;
+  if (battedBall === "ground ball") return roll < 0.92 - powerBonus ? 1 : 2;
+  if (battedBall === "line drive") {
+    if (roll < 0.025 + powerBonus) return 4;
+    if (roll < 0.05 + powerBonus) return 3;
+    if (roll < 0.3 + powerBonus) return 2;
+    return 1;
+  }
+  if (battedBall === "fly ball") {
+    if (roll < 0.25 + powerBonus) return 4;
+    if (roll < 0.33 + powerBonus) return 3;
+    if (roll < 0.78 + powerBonus) return 2;
+    return 1;
+  }
+  return 1;
+}
+
+function hitChanceFor(battedBall, quality) {
+  const chances = {
+    "line drive": 0.12 + quality * 0.54,
+    "ground ball": 0.09 + quality * 0.33,
+    "fly ball": 0.04 + quality * 0.18,
+    "pop-up": 0.01 + quality * 0.04,
+  };
+  return chances[battedBall];
+}
+
+function resolveBattedBall(battedBall, quality, pitchName) {
+  const isHit = Math.random() < hitChanceFor(battedBall, quality);
+  if (isHit) {
+    const hitBases = chooseHitBases(battedBall);
     game.stats.atBats += 1;
     game.stats.hits += 1;
+    if (hitBases === 4) game.stats.homeRuns += 1;
     const runs = advanceRunner(hitBases);
     game.stats.rbi += runs;
     resetCount();
-    const label = hitBases === 4 ? "HOME RUN!" : hitBases === 3 ? "TRIPLE!" : hitBases === 2 ? "DOUBLE!" : "BASE HIT!";
-    if (hitBases === 4) game.stats.homeRuns += 1;
-    const detail = hitBases === 4 ? "You crushed it over the wall. Round the bases!" : `${hitBases === 3 ? "Three bases" : hitBases === 2 ? "Two bases" : "First base"} on the hit${runs ? ` · ${runs} ${runs === 1 ? "run" : "runs"} score` : ""}.`;
-    setMessage(label, detail, `${game.pitchName.toUpperCase()} · ${label}${runs ? ` · ${runs} RUN${runs === 1 ? "" : "S"}` : ""}`);
+    const hitName = { 1: "SINGLE", 2: "DOUBLE", 3: "TRIPLE", 4: "HOME RUN!" }[hitBases];
+    const description = hitBases === 4
+      ? "You drove it over the wall. The runners score and you circle the bases."
+      : `${hitName[0]}${hitName.slice(1).toLowerCase()} on a ${battedBall.toLowerCase()}${runs ? ` · ${runs} ${runs === 1 ? "run" : "runs"} score` : ""}.`;
+    setMessage(`${battedBall.toUpperCase()} · ${hitName}`, description, `${pitchName.toUpperCase()} · ${battedBall.toUpperCase()} · ${hitName}${runs ? ` · ${runs} RUN${runs === 1 ? "" : "S"}` : ""}`);
+    render();
+    return;
+  }
+
+  game.stats.atBats += 1;
+  let runs = 0;
+  if (battedBall === "fly ball" && game.outs < 2) runs = scoreTagUpRun();
+  const isDoublePlay = battedBall === "ground ball" && game.bases[0] && game.outs < 2 && Math.random() < 0.22;
+  if (isDoublePlay) game.bases[0] = false;
+  const outDescriptions = {
+    "line drive": "LINE DRIVE CAUGHT",
+    "ground ball": "GROUND OUT",
+    "fly ball": "FLY BALL CAUGHT",
+    "pop-up": "POP-UP CAUGHT",
+  };
+  const result = isDoublePlay ? "DOUBLE PLAY" : outDescriptions[battedBall];
+  const call = `${pitchName.toUpperCase()} · ${battedBall.toUpperCase()} · ${result}${runs ? " · SACRIFICE FLY, RUN SCORES" : ""}`;
+  batterOut(call, isDoublePlay ? 2 : 1);
+}
+
+function swing(timing = "onTime") {
+  game.waitingForSwing = false;
+  const pitch = game.currentPitch || {
+    name: game.pitchName || "Fastball",
+    idealTiming: "onTime",
+    contactModifier: 0,
+    location: PITCH_LOCATIONS[0],
+  };
+  const distance = timingDistance(timing, pitch.idealTiming);
+  const timingAdjustments = [0.11, -0.05, -0.18];
+  const timingQuality = [1, 0.72, 0.44][distance];
+  const skillAdjustment = (PLAYER_SKILL.contact - 65) * 0.003;
+  const contactChance = clamp(pitch.location.contactBase + timingAdjustments[distance] + skillAdjustment + pitch.contactModifier, 0.08, 0.93);
+  const foulChance = clamp(0.09 + distance * 0.045 + (pitch.location.inZone ? 0 : 0.08) + (pitch.name === "Curveball" ? 0.025 : 0), 0.08, 0.32);
+  const roll = Math.random();
+  if (roll < 1 - contactChance - foulChance) {
+    game.strikes += 1;
+    if (game.strikes >= 3) {
+      game.stats.atBats += 1;
+      batterOut(`${pitch.name.toUpperCase()} · SWINGING STRIKE THREE`);
+      return;
+    }
+    setMessage("Swing and a miss.", `${game.strikes} ${game.strikes === 1 ? "strike" : "strikes"}. Watch the next one.`, `${pitch.name.toUpperCase()} · ${pitch.location.name.toUpperCase()} · SWING AND MISS`);
+  } else if (roll < 1 - contactChance) {
+    if (game.strikes < 2) game.strikes += 1;
+    setMessage("Foul ball.", game.strikes === 2 ? "Foul balls with two strikes keep the at-bat alive." : `${game.strikes} ${game.strikes === 1 ? "strike" : "strikes"}. The foul adds a strike.`, `${pitch.name.toUpperCase()} · FOUL BALL${game.strikes === 2 ? " · COUNT STAYS AT TWO STRIKES" : ""}`);
+  } else {
+    const battedBall = weightedPick(BATTED_BALLS[timing]);
+    const quality = clamp(pitch.location.quality * timingQuality * (0.9 + PLAYER_SKILL.contact / 720), 0.08, 1);
+    resolveBattedBall(battedBall.name, quality, pitch.name);
+    return;
   }
   render();
 }
 
 function pitch(pitchName) {
+  animatePitcher();
   game.pitchName = pitchName;
   game.stats.battersFaced += 1;
   const pitchRoll = Math.random();
@@ -218,7 +403,7 @@ function pitch(pitchName) {
   if (pitchRoll < ballChance) {
     game.balls += 1;
     if (game.balls === 4) {
-      advanceRunner(1);
+      awardWalk();
       resetCount();
       setMessage("Ball four. Batter takes first.", "Regroup and pick your next pitch.", `${pitchName.toUpperCase()} · BALL FOUR`);
     } else {
@@ -248,6 +433,7 @@ function pitch(pitchName) {
       return;
     } else {
       const runs = advanceRunner(1);
+      resetCount();
       setMessage("Single through the infield.", "The batter reaches safely. Find your next pitch.", `${pitchName.toUpperCase()} · SINGLE${runs ? ` · ${runs} RUN${runs === 1 ? "" : "S"}` : ""}`);
     }
   }
@@ -261,4 +447,5 @@ function startNewGame() {
 }
 
 $("#new-game").addEventListener("click", startNewGame);
+$("#player-name").addEventListener("input", updatePlayerIdentity);
 render();
