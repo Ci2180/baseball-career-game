@@ -110,13 +110,13 @@ button { color: inherit; font: inherit; }
 .player-name-input { display: block; width: min(245px, 48vw); margin: 2px 0 0; padding: 0 0 2px; border: 0; border-bottom: 1px solid rgba(212, 243, 106, .28); border-radius: 0; outline: 0; background: transparent; color: var(--ink); font: 500 26px/1.08 "Barlow Condensed", sans-serif; letter-spacing: .015em; }
 .player-name-input:focus { border-bottom-color: var(--lime); box-shadow: 0 1px 0 var(--lime); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-.stadium-scene { height: 470px; }
+.stadium-scene { height: 520px; }
 .scoreboard { width: 270px; padding: 10px 14px 11px; }
 .score-grid { gap: 22px; margin: 9px 0; padding: 8px 0; }
 .score-team { font-size: 9px; }
 .score-team strong { font-size: 23px; }
-.infield-dirt { top: 250px; width: 210px; height: 210px; }
-.diamond { top: 270px; width: 140px; height: 140px; --home-offset: 66px; --run-first-x: 0px; --run-first-y: -132px; --run-second-x: -132px; --run-second-y: -132px; --run-third-x: -132px; --run-third-y: 0px; }
+.infield-dirt { top: 293px; width: 154px; height: 154px; }
+.diamond { top: 300px; width: 140px; height: 140px; --home-offset: 66px; --run-first-x: 0px; --run-first-y: -132px; --run-second-x: -132px; --run-second-y: -132px; --run-third-x: -132px; --run-third-y: 0px; }
 .base-home { right: -5px; bottom: -5px; left: auto; top: auto; width: 14px; height: 12px; border: 0; clip-path: polygon(0 0, 100% 0, 100% 64%, 50% 100%, 0 64%); }
 .base-first { right: -5px; top: -5px; }
 .base-second { top: -5px; left: -5px; }
@@ -134,15 +134,15 @@ button { color: inherit; font: inherit; }
 .player-figure b::before { left: 1px; transform: rotate(12deg); }.player-figure b::after { right: 1px; transform: rotate(-12deg); }
 .position-name { padding: 1px 3px; border: 1px solid rgba(235, 239, 207, .7); border-radius: 3px; background: rgba(13, 35, 27, .92); color: #eff3d6; font: 800 7px/1 "DM Sans", sans-serif; letter-spacing: .04em; }
 .pitcher-position-name { position: absolute; left: 50%; top: calc(50% - 21px); z-index: 3; transform: translate(-50%, -50%) rotate(-45deg); }
-.position-c { left: 99%; top: 99%; }
+.position-c { left: calc(100% - 4px); top: calc(100% - 4px); }
 .position-1b { left: 103%; top: -3%; }
 .position-2b { left: 43%; top: 7%; }
 .position-ss { left: 7%; top: 43%; }
 .position-3b { left: -3%; top: 103%; }
 .position-lf { left: -56%; top: 70%; }
-.position-cf { left: 18%; top: 18%; }
+.position-cf { left: -15%; top: -15%; }
 .position-rf { left: 70%; top: -56%; }
-.catcher-glove { position: absolute; z-index: 2; top: -4px; left: calc(50% - 3px); width: 9px; height: 6px; border: 1px solid #e4c38d; border-radius: 6px 6px 3px 3px; background: #9c714d; transform: rotate(-14deg); }
+.catcher-glove { position: absolute; z-index: 2; top: calc(50% - 3px); left: calc(50% - 4px); width: 9px; height: 6px; border: 1px solid #e4c38d; border-radius: 6px 6px 3px 3px; background: #9c714d; transform: rotate(-14deg); }
 .pitch-in-motion.motion-fastball .position-c .catcher-glove { animation: catcher-receive .25s ease .82s both; }
 .pitch-in-motion.motion-curveball .position-c .catcher-glove { animation: catcher-receive .25s ease .89s both; }
 .pitch-in-motion.motion-changeup .position-c .catcher-glove { animation: catcher-receive .25s ease 1.17s both; }
@@ -151,12 +151,12 @@ button { color: inherit; font: inherit; }
 .pitch-in-motion .throw-arm { transform-origin: 39px 22px; animation: arm-throw .9s cubic-bezier(.42, 0, .32, 1) both; }
 .pitch-in-motion .pitch-flight-ball { animation: pitch-flight .56s cubic-bezier(.2, .7, .24, 1) .34s both; }
 .pitch-in-motion .pitcher-ball { animation: held-ball .9s ease-in both; }
-.batter-art { position: absolute; z-index: 3; top: 390px; left: calc(50% + 10px); width: 36px; height: 60px; overflow: visible; fill: #19272b; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
+.batter-art { position: absolute; z-index: 3; top: 426px; left: calc(50% - 43px); width: 36px; height: 60px; overflow: visible; fill: #19272b; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
 .batter-shadow { fill: rgba(14, 29, 27, .45); }
 .batter-head { fill: #15211e; }
 .batter-body, .batter-limb { stroke: #15211e; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .batter-limb { fill: none; }
-.batter-bat { transform-box: view-box; transform-origin: 49% 42%; }
+.batter-bat { transform-box: view-box; transform-origin: 59% 35%; }
 .batter-art.is-swinging .batter-bat { animation: batter-swing .48s cubic-bezier(.35, .04, .2, 1) both; }
 .hit-flight-ball { position: absolute; z-index: 3; top: calc(50% + var(--home-offset) - 4px); left: calc(50% + var(--home-offset) - 4px); width: 8px; height: 8px; border-radius: 50%; border: 1px solid #bc6548; background: #fff4d5; opacity: 0; box-shadow: 0 0 9px 2px rgba(255, 244, 213, .8); }
 .hit-flight-in-motion.hit-1 #hit-flight-ball { --ball-x: -42px; --ball-y: -54px; --ball-duration: .82s; }
@@ -206,12 +206,13 @@ button { color: inherit; font: inherit; }
 @keyframes run-triple { 0% { opacity: 1; transform: translate(0, 0); } 28% { transform: translate(var(--run-first-x), var(--run-first-y)); } 56% { transform: translate(var(--run-second-x), var(--run-second-y)); } 84% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--run-third-x), var(--run-third-y)); } }
 @keyframes run-home-run { 0% { opacity: 1; transform: translate(0, 0); } 24% { transform: translate(var(--run-first-x), var(--run-first-y)); } 48% { transform: translate(var(--run-second-x), var(--run-second-y)); } 72% { transform: translate(var(--run-third-x), var(--run-third-y)); } 88% { opacity: 1; } 100% { opacity: 0; transform: translate(0, 0); } }
 @media (max-width: 700px) {
-  .stadium-scene { height: 430px; }
+  .stadium-scene { height: 460px; }
   .scoreboard { width: 250px; }
-  .infield-dirt { top: 245px; width: 180px; height: 180px; }
-  .diamond { top: 266px; width: 118px; height: 118px; --home-offset: 55px; --run-first-y: -110px; --run-second-x: -110px; --run-second-y: -110px; --run-third-x: -110px; transform: translateX(-50%) rotate(45deg); }
+  .infield-dirt { top: 281px; width: 132px; height: 132px; }
+  .diamond { top: 288px; width: 118px; height: 118px; --home-offset: 55px; --run-first-y: -110px; --run-second-x: -110px; --run-second-y: -110px; --run-third-x: -110px; transform: translateX(-50%) rotate(45deg); }
   .pitcher-art { width: 31px; height: 47px; }
-  .batter-art { top: 370px; left: calc(50% + 7px); width: 32px; height: 54px; }
+  .batter-art { top: 386px; left: calc(50% - 38px); width: 32px; height: 54px; }
+  .position-cf { left: -23%; top: -23%; }
   .hit-flight-in-motion.hit-1 #hit-flight-ball { --ball-x: -35px; --ball-y: -45px; }
   .hit-flight-in-motion.hit-2 #hit-flight-ball { --ball-x: -60px; --ball-y: -70px; }
   .hit-flight-in-motion.hit-3 #hit-flight-ball { --ball-x: -80px; --ball-y: -90px; }
