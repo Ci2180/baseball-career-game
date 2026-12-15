@@ -84,6 +84,21 @@ function animatePitcher() {
   scene.classList.add("pitch-in-motion");
 }
 
+function animateBatter() {
+  const batter = $("#batter-art");
+  batter.classList.remove("is-swinging");
+  void batter.offsetWidth;
+  batter.classList.add("is-swinging");
+}
+
+function animateHitBall(hitBases) {
+  const diamond = $(".diamond");
+  ["hit-flight-in-motion", "hit-1", "hit-2", "hit-3", "hit-4"].forEach((className) => diamond.classList.remove(className));
+  void diamond.offsetWidth;
+  diamond.classList.add(`hit-${hitBases}`);
+  diamond.classList.add("hit-flight-in-motion");
+}
+
 function weightedPick(options) {
   const totalWeight = options.reduce((sum, option) => sum + option.weight, 0);
   let target = Math.random() * totalWeight;
@@ -328,6 +343,7 @@ function resolveBattedBall(battedBall, quality, pitchName) {
   const isHit = Math.random() < hitChanceFor(battedBall, quality);
   if (isHit) {
     const hitBases = chooseHitBases(battedBall);
+    animateHitBall(hitBases);
     game.stats.atBats += 1;
     game.stats.hits += 1;
     if (hitBases === 4) game.stats.homeRuns += 1;
@@ -360,6 +376,7 @@ function resolveBattedBall(battedBall, quality, pitchName) {
 }
 
 function swing(timing = "onTime") {
+  animateBatter();
   game.waitingForSwing = false;
   const pitch = game.currentPitch || {
     name: game.pitchName || "Fastball",

@@ -72,6 +72,7 @@
           <div class="diamond" aria-hidden="true">
             <div class="base base-home"></div><div class="base base-first" id="base-first"></div><div class="base base-second" id="base-second"></div><div class="base base-third" id="base-third"></div>
             <div class="mound"></div>
+            <span id="hit-flight-ball" class="hit-flight-ball" aria-hidden="true"></span>
             <svg class="pitcher-art" viewBox="0 0 64 88" role="img" aria-label="Pitcher winding up to throw">
               <ellipse class="pitcher-shadow" cx="32" cy="82" rx="18" ry="4" />
               <circle cx="33" cy="10" r="6" />
@@ -84,6 +85,18 @@
             </svg>
             <span class="pitch-flight-ball" aria-hidden="true"></span>
           </div>
+          <svg id="batter-art" class="batter-art" viewBox="0 0 80 100" role="img" aria-label="Batter swinging a wooden bat">
+            <ellipse cx="35" cy="94" rx="18" ry="4" class="batter-shadow" />
+            <circle cx="30" cy="17" r="8" class="batter-head" />
+            <path class="batter-body" d="M23 27 Q31 23 39 29 L43 57 L35 63 L22 58 L19 37 Z" />
+            <path class="batter-limb" d="M24 33 L39 42 L48 34" />
+            <path class="batter-limb" d="M34 59 L22 76 L17 91 L23 93 L31 80 L41 65" />
+            <path class="batter-limb" d="M38 59 L48 74 L52 91 L46 93 L41 80 L31 66" />
+            <g class="batter-bat" transform="translate(39 42)">
+              <path d="M0 0 L26 -42" stroke="#a86c3f" stroke-width="7" stroke-linecap="round" />
+              <path d="M-2 2 L3 -5" stroke="#e0b27d" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </svg>
           <div class="scene-caption"><span class="caption-line"></span><span id="scene-caption">THE LIGHTS ARE ON. THE SEASON STARTS NOW.</span><span class="caption-line"></span></div>
         </div>
 
