@@ -100,6 +100,14 @@ function animateHitBall(hitBases) {
   diamond.classList.add("hit-flight-in-motion");
 }
 
+function animateBatterRunner(hitBases) {
+  const runner = $("#batter-runner");
+  ["run-single", "run-double", "run-triple", "run-home-run"].forEach((className) => runner.classList.remove(className));
+  void runner.offsetWidth;
+  const runName = { 1: "single", 2: "double", 3: "triple", 4: "home-run" }[hitBases];
+  runner.classList.add(`run-${runName}`);
+}
+
 function weightedPick(options) {
   const totalWeight = options.reduce((sum, option) => sum + option.weight, 0);
   let target = Math.random() * totalWeight;
@@ -345,6 +353,7 @@ function resolveBattedBall(battedBall, quality, pitchName) {
   if (isHit) {
     const hitBases = chooseHitBases(battedBall);
     animateHitBall(hitBases);
+    animateBatterRunner(hitBases);
     game.stats.atBats += 1;
     game.stats.hits += 1;
     if (hitBases === 4) game.stats.homeRuns += 1;
