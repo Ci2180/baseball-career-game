@@ -134,7 +134,7 @@ button { color: inherit; font: inherit; }
 .player-figure b::before { left: 1px; transform: rotate(12deg); }.player-figure b::after { right: 1px; transform: rotate(-12deg); }
 .position-name { padding: 1px 3px; border: 1px solid rgba(235, 239, 207, .7); border-radius: 3px; background: rgba(13, 35, 27, .92); color: #eff3d6; font: 800 7px/1 "DM Sans", sans-serif; letter-spacing: .04em; }
 .pitcher-position-name { position: absolute; left: 50%; top: calc(50% - 21px); z-index: 3; transform: translate(-50%, -50%) rotate(-45deg); }
-.position-c { left: 106%; top: 106%; }
+.position-c { left: 99%; top: 99%; }
 .position-1b { left: 103%; top: -3%; }
 .position-2b { left: 43%; top: 7%; }
 .position-ss { left: 7%; top: 43%; }
@@ -142,6 +142,10 @@ button { color: inherit; font: inherit; }
 .position-lf { left: -56%; top: 70%; }
 .position-cf { left: 18%; top: 18%; }
 .position-rf { left: 70%; top: -56%; }
+.catcher-glove { position: absolute; z-index: 2; top: -4px; left: calc(50% - 3px); width: 9px; height: 6px; border: 1px solid #e4c38d; border-radius: 6px 6px 3px 3px; background: #9c714d; transform: rotate(-14deg); }
+.pitch-in-motion.motion-fastball .position-c .catcher-glove { animation: catcher-receive .25s ease .82s both; }
+.pitch-in-motion.motion-curveball .position-c .catcher-glove { animation: catcher-receive .25s ease .89s both; }
+.pitch-in-motion.motion-changeup .position-c .catcher-glove { animation: catcher-receive .25s ease 1.17s both; }
 .pitch-flight-ball { position: absolute; z-index: 3; top: calc(50% - 21.5px); left: calc(50% + 9.5px); width: 7px; height: 7px; border: 1px solid #bc6548; border-radius: 50%; background: #fff4d5; opacity: 0; box-shadow: 0 0 8px rgba(255, 244, 213, .85); }
 .pitch-in-motion .pitcher-art { animation: pitcher-throw .9s cubic-bezier(.22, .68, .25, 1) both; }
 .pitch-in-motion .throw-arm { transform-origin: 39px 22px; animation: arm-throw .9s cubic-bezier(.42, 0, .32, 1) both; }
@@ -184,6 +188,7 @@ button { color: inherit; font: inherit; }
   100% { opacity: 0; transform: translate(42px, 73px) scale(.72); }
 }
 @keyframes field-ready { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+@keyframes catcher-receive { 0% { transform: rotate(-14deg) scale(.9); } 48% { transform: translateY(-4px) rotate(-28deg) scale(1.25); } 100% { transform: rotate(-14deg) scale(1); } }
 @keyframes batter-swing { 0% { transform: rotate(0); } 35% { transform: rotate(-72deg); } 67% { transform: rotate(68deg); } 100% { transform: rotate(22deg); } }
 @keyframes hit-ball-flight {
   0% { opacity: 1; transform: translate(0, 0) scale(1); }
