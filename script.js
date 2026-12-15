@@ -87,9 +87,10 @@ function animatePitcher(pitchName = "Fastball") {
 
 function animateBatter() {
   const batter = $("#batter-art");
-  batter.classList.remove("is-swinging");
+  const bat = $(".batter-bat");
+  bat.style.animation = "none";
   void batter.offsetWidth;
-  batter.classList.add("is-swinging");
+  bat.style.animation = "batter-swing .48s cubic-bezier(.35, .04, .2, 1)";
 }
 
 function animateHitBall(hitBases) {

@@ -157,7 +157,6 @@ button { color: inherit; font: inherit; }
 .batter-body, .batter-limb { stroke: #15211e; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
 .batter-limb { fill: none; }
 .batter-bat { transform-box: view-box; transform-origin: 59% 35%; }
-.batter-art.is-swinging .batter-bat { animation: batter-swing .48s cubic-bezier(.35, .04, .2, 1); }
 .hit-flight-ball { position: absolute; z-index: 3; top: calc(50% + var(--home-offset) - 4px); left: calc(50% + var(--home-offset) - 4px); width: 8px; height: 8px; border-radius: 50%; border: 1px solid #bc6548; background: #fff4d5; opacity: 0; box-shadow: 0 0 9px 2px rgba(255, 244, 213, .8); }
 .hit-flight-in-motion.hit-1 #hit-flight-ball { --ball-x: -42px; --ball-y: -54px; --ball-duration: .82s; }
 .hit-flight-in-motion.hit-2 #hit-flight-ball { --ball-x: -72px; --ball-y: -84px; --ball-duration: .9s; }
