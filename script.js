@@ -187,8 +187,16 @@ function updateCountLights() {
 }
 
 function updateBases() {
-  ["#base-first", "#base-second", "#base-third"].forEach((selector, index) => $(selector).classList.toggle("occupied", game.bases[index]));
-  ["#mini-first", "#mini-second", "#mini-third"].forEach((selector, index) => $(selector).classList.toggle("occupied", game.bases[index]));
+  const baseNames = ["first", "second", "third"];
+  const occupiedBases = baseNames.filter((base, index) => game.bases[index]);
+  $("#mini-diamond").setAttribute("aria-label", occupiedBases.length ? `Runner${occupiedBases.length > 1 ? "s" : ""} on ${occupiedBases.join(" and ")}` : "No runners on base");
+  baseNames.forEach((base, index) => {
+    const occupied = game.bases[index];
+    $(`#base-${base}`).classList.toggle("occupied", occupied);
+    const miniBase = $(`#mini-${base}`);
+    miniBase.classList.toggle("occupied", occupied);
+    miniBase.setAttribute("aria-label", `${base[0].toUpperCase()}${base.slice(1)} base${occupied ? ": runner on base" : ": empty"}`);
+  });
 }
 
 function render() {
