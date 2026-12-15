@@ -108,6 +108,15 @@ function animateBatterRunner(hitBases) {
   runner.classList.add(`run-${runName}`);
 }
 
+function animateFielding(battedBall) {
+  const diamond = $(".diamond");
+  ["hit-flight-in-motion", "hit-1", "hit-2", "hit-3", "hit-4", "fielding-ball-in-motion", "fielding-ground", "fielding-fly", "fielding-popup", "fielding-line"].forEach((className) => diamond.classList.remove(className));
+  void diamond.offsetWidth;
+  const playType = { "ground ball": "ground", "fly ball": "fly", "pop-up": "popup", "line drive": "line" }[battedBall];
+  diamond.classList.add(`fielding-${playType}`);
+  diamond.classList.add("fielding-ball-in-motion");
+}
+
 function weightedPick(options) {
   const totalWeight = options.reduce((sum, option) => sum + option.weight, 0);
   let target = Math.random() * totalWeight;
@@ -380,6 +389,7 @@ function resolveBattedBall(battedBall, quality, pitchName) {
     "fly ball": "FLY BALL CAUGHT",
     "pop-up": "POP-UP CAUGHT",
   };
+  animateFielding(battedBall);
   const result = isDoublePlay ? "DOUBLE PLAY" : outDescriptions[battedBall];
   const call = `${pitchName.toUpperCase()} · ${battedBall.toUpperCase()} · ${result}${runs ? " · SACRIFICE FLY, RUN SCORES" : ""}`;
   batterOut(call, isDoublePlay ? 2 : 1);

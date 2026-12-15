@@ -253,6 +253,25 @@ button { color: inherit; font: inherit; }
   82% { opacity: 1; transform: translate(32px, 50px) scale(.78); }
   100% { opacity: 0; transform: translate(42px, 73px) scale(.72); }
 }
+.fielding-ground #hit-flight-ball { --field-x: -126px; --field-y: -76px; }
+.fielding-line #hit-flight-ball { --field-x: -126px; --field-y: -76px; }
+.fielding-fly #hit-flight-ball { --field-x: -111px; --field-y: -111px; }
+.fielding-popup #hit-flight-ball { --field-x: -66px; --field-y: -66px; }
+.fielding-ball-in-motion #hit-flight-ball { animation: field-ball-flight .8s cubic-bezier(.2, .62, .24, 1) both; }
+.fielding-ground .position-ss .player-figure, .fielding-line .position-ss .player-figure { animation: infielder-field .8s ease .28s both; }
+.fielding-fly .position-cf { animation: outfielder-charge .85s ease .25s both; }
+.fielding-fly .position-cf .player-figure { animation: outfielder-catch .85s ease .25s both; }
+.diamond.fielding-popup .pitcher-art { animation: pitcher-popcatch .72s ease .18s both; }
+@keyframes field-ball-flight { 0% { opacity: 1; transform: translate(0, 0) scale(.9); } 32% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--field-x), var(--field-y)) scale(.72); } }
+@keyframes infielder-field { 0% { transform: translateY(0) scale(1); } 45% { transform: translateY(3px) scale(.8); } 75% { transform: translateY(3px) scale(.82); } 100% { transform: translateY(0) scale(1); } }
+@keyframes outfielder-charge { 0%, 100% { transform: translate(-50%, -50%) rotate(-45deg); } 42% { transform: translate(calc(-50% + 7px), calc(-50% + 7px)) rotate(-45deg); } 75% { transform: translate(calc(-50% + 5px), calc(-50% + 5px)) rotate(-45deg); } }
+@keyframes outfielder-catch { 0% { transform: translateY(0); } 45% { transform: translateY(-5px); } 75% { transform: translateY(-2px); } 100% { transform: translateY(0); } }
+@keyframes pitcher-popcatch { 0%, 100% { transform: translate(-50%, -77%) rotate(-45deg) rotate(-2deg); } 45% { transform: translate(-50%, -77%) rotate(-45deg) rotate(8deg); } 72% { transform: translate(-50%, -77%) rotate(-45deg) rotate(-5deg); } }
+@media (max-width: 700px) {
+  .fielding-ground #hit-flight-ball, .fielding-line #hit-flight-ball { --field-x: -105px; --field-y: -63px; }
+  .fielding-fly #hit-flight-ball { --field-x: -92px; --field-y: -92px; }
+  .fielding-popup #hit-flight-ball { --field-x: -55px; --field-y: -55px; }
+}
 
 /* Ballpark detail: upper deck, roof line, concourse, and fuller fan sections. */
 .upper-stands { top: 54px; height: 130px; background-image: repeating-linear-gradient(90deg, transparent 0 30px, rgba(197, 198, 172, .18) 30px 32px), repeating-linear-gradient(180deg, rgba(211, 217, 191, .18) 0 2px, transparent 2px 13px), repeating-linear-gradient(180deg, rgba(8, 22, 31, .83) 0 4px, transparent 4px 18px), linear-gradient(180deg, #46514f, #293b3d 48%, #1b2a30); }
