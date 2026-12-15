@@ -4,6 +4,7 @@ const $ = (selector) => document.querySelector(selector);
 const controls = $("#controls");
 const PLAYER_SKILL = Object.freeze({ contact: 72, power: 64 });
 const TIMING_INDEX = Object.freeze({ early: 0, onTime: 1, late: 2 });
+let batterSwingToken = 0;
 const PITCH_TYPES = [
   { name: "Fastball", weight: 0.52, idealTiming: "onTime", contactModifier: 0 },
   { name: "Curveball", weight: 0.25, idealTiming: "late", contactModifier: -0.055 },
@@ -85,12 +86,37 @@ function animatePitcher(pitchName = "Fastball") {
   scene.classList.add(`motion-${pitchName.toLowerCase()}`);
 }
 
-function animateBatter() {
-  const batter = $("#batter-art");
+function animateBatter(timing = "onTime") {
   const bat = $(".batter-bat");
-  bat.style.animation = "none";
-  void batter.offsetWidth;
-  bat.style.animation = "batter-swing .48s cubic-bezier(.35, .04, .2, 1)";
+  const swingToken = ++batterSwingToken;
+  const backAngle = timing === "early" ? -78 : timing === "late" ? -54 : -66;
+  const contactAngle = timing === "early" ? 50 : timing === "late" ? 82 : 68;
+  const keyframes = [
+    { at: 0, angle: 0 },
+    { at: 0.2, angle: backAngle },
+    { at: 0.5, angle: contactAngle },
+    { at: 1, angle: 0 },
+  ];
+  let startedAt = null;
+
+  function animateFrame(timestamp) {
+    if (swingToken !== batterSwingToken) return;
+    if (startedAt === null) startedAt = timestamp;
+    const progress = Math.min((timestamp - startedAt) / 480, 1);
+    let segment = keyframes.findIndex((frame, index) => index < keyframes.length - 1 && progress <= keyframes[index + 1].at);
+    if (segment < 0) segment = keyframes.length - 2;
+    const from = keyframes[segment];
+    const to = keyframes[segment + 1];
+    const localProgress = clamp((progress - from.at) / (to.at - from.at), 0, 1);
+    const easedProgress = localProgress * localProgress * (3 - 2 * localProgress);
+    const angle = from.angle + (to.angle - from.angle) * easedProgress;
+    bat.setAttribute("transform", `translate(47 35) rotate(${angle.toFixed(1)})`);
+    if (progress < 1) requestAnimationFrame(animateFrame);
+    else bat.setAttribute("transform", "translate(47 35)");
+  }
+
+  bat.setAttribute("transform", "translate(47 35)");
+  requestAnimationFrame(animateFrame);
 }
 
 function animateHitBall(hitBases) {
@@ -405,7 +431,7 @@ function resolveBattedBall(battedBall, quality, pitchName) {
 }
 
 function swing(timing = "onTime") {
-  animateBatter();
+  animateBatter(timing);
   game.waitingForSwing = false;
   const pitch = game.currentPitch || {
     name: game.pitchName || "Fastball",
