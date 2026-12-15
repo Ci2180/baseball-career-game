@@ -117,7 +117,7 @@ button { color: inherit; font: inherit; }
 .score-team strong { font-size: 23px; }
 .infield-dirt { top: 250px; width: 210px; height: 210px; }
 .diamond { top: 270px; width: 140px; height: 140px; }
-.base-home { right: -5px; bottom: -5px; left: auto; top: auto; }
+.base-home { right: -5px; bottom: -5px; left: auto; top: auto; width: 14px; height: 12px; border: 0; clip-path: polygon(0 0, 100% 0, 100% 64%, 50% 100%, 0 64%); }
 .base-first { right: -5px; top: -5px; }
 .base-second { top: -5px; left: -5px; }
 .base-third { left: -5px; bottom: -5px; top: auto; }
@@ -126,26 +126,41 @@ button { color: inherit; font: inherit; }
 .pitcher-art .pitcher-shadow { fill: rgba(14, 29, 27, .45); }
 .pitcher-art .pitcher-body, .pitcher-art .pitcher-arm, .pitcher-art .pitcher-leg { stroke: #15211e; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
 .pitcher-art .pitcher-ball { fill: #f7f0d8; stroke: #ad5941; stroke-width: 1; }
-.pitch-flight-ball { position: absolute; z-index: 3; top: 50%; left: 50%; width: 7px; height: 7px; border: 1px solid #bc6548; border-radius: 50%; background: #fff4d5; opacity: 0; transform: rotate(-45deg); box-shadow: 0 0 8px rgba(255, 244, 213, .85); }
-.pitch-in-motion .pitcher-art { animation: pitcher-throw .68s ease-in-out both; }
-.pitch-in-motion .throw-arm { transform-origin: 39px 22px; animation: arm-throw .68s ease-in-out both; }
-.pitch-in-motion .pitch-flight-ball { animation: pitch-flight .62s ease-out .22s both; }
-.pitch-in-motion .pitcher-ball { animation: held-ball .68s ease-in both; }
+.pitch-flight-ball { position: absolute; z-index: 3; top: calc(50% - 21.5px); left: calc(50% + 9.5px); width: 7px; height: 7px; border: 1px solid #bc6548; border-radius: 50%; background: #fff4d5; opacity: 0; box-shadow: 0 0 8px rgba(255, 244, 213, .85); }
+.pitch-in-motion .pitcher-art { animation: pitcher-throw .9s cubic-bezier(.22, .68, .25, 1) both; }
+.pitch-in-motion .throw-arm { transform-origin: 39px 22px; animation: arm-throw .9s cubic-bezier(.42, 0, .32, 1) both; }
+.pitch-in-motion .pitch-flight-ball { animation: pitch-flight .56s cubic-bezier(.2, .7, .24, 1) .34s both; }
+.pitch-in-motion .pitcher-ball { animation: held-ball .9s ease-in both; }
 .mini-base.home { right: -4px; bottom: -4px; }
 .mini-base.first { top: -4px; right: -4px; }
 .mini-base.second { top: -4px; left: -4px; }
 .mini-base.third { bottom: -4px; left: -4px; }
 .mini-base { transform: rotate(-45deg); }
-@keyframes pitcher-throw { 0%, 20% { transform: translate(-50%, -77%) rotate(-45deg) rotate(-7deg); } 48% { transform: translate(-50%, -77%) rotate(-45deg) rotate(12deg); } 100% { transform: translate(-50%, -77%) rotate(-45deg) rotate(-2deg); } }
-@keyframes arm-throw { 0%, 22% { transform: rotate(0); } 48% { transform: rotate(32deg); } 100% { transform: rotate(-8deg); } }
-@keyframes held-ball { 0%, 42% { opacity: 1; } 43%, 100% { opacity: 0; } }
-@keyframes pitch-flight { 0% { opacity: 1; transform: rotate(-45deg) translate(0, 0) scale(1); } 100% { opacity: 0; transform: rotate(-45deg) translate(58px, 58px) scale(.62); } }
+@keyframes pitcher-throw {
+  0%, 18% { transform: translate(-50%, -77%) rotate(-45deg) rotate(-7deg); }
+  42% { transform: translate(-50%, -77%) rotate(-45deg) rotate(-13deg); }
+  65% { transform: translate(-50%, -77%) rotate(-45deg) rotate(13deg); }
+  82%, 100% { transform: translate(-50%, -77%) rotate(-45deg) rotate(-2deg); }
+}
+@keyframes arm-throw { 0%, 22% { transform: rotate(0); } 42% { transform: rotate(-18deg); } 66% { transform: rotate(42deg); } 100% { transform: rotate(-8deg); } }
+@keyframes held-ball { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
+@keyframes pitch-flight {
+  0% { opacity: 1; transform: translate(0, 0) scale(.95); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(53px, 84px) scale(.72); }
+}
+@keyframes pitch-flight-mobile {
+  0% { opacity: 1; transform: translate(0, 0) scale(.95); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate(42px, 73px) scale(.72); }
+}
 @media (max-width: 700px) {
   .stadium-scene { height: 430px; }
   .scoreboard { width: 250px; }
   .infield-dirt { top: 245px; width: 180px; height: 180px; }
   .diamond { top: 266px; width: 118px; height: 118px; }
   .pitcher-art { width: 31px; height: 47px; }
+  .pitch-in-motion .pitch-flight-ball { animation-name: pitch-flight-mobile; }
   .mini-base.home { right: -4px; bottom: -4px; }
   .mini-base.first { top: -4px; right: -4px; }
   .mini-base.second { top: -4px; left: -4px; }
