@@ -208,6 +208,36 @@ button { color: inherit; font: inherit; }
   .mini-base.third { bottom: -4px; left: -4px; }
 }
 @media (max-width: 400px) { .player-name-input { width: min(200px, 49vw); font-size: 22px; } }
+.pitch-in-motion.motion-curveball .pitch-flight-ball { animation-name: pitch-curveball-flight; animation-duration: .72s; animation-delay: .25s; }
+.pitch-in-motion.motion-changeup .pitch-flight-ball { animation-name: pitch-changeup-flight; animation-duration: .9s; animation-delay: .36s; }
+@keyframes pitch-curveball-flight {
+  0% { opacity: 1; transform: translate(0, 0) scale(.95); }
+  35% { opacity: 1; transform: translate(15px, 32px) scale(.86); }
+  70% { opacity: 1; transform: translate(60px, 52px) scale(.78); }
+  100% { opacity: 0; transform: translate(53px, 84px) scale(.72); }
+}
+@keyframes pitch-changeup-flight {
+  0% { opacity: 1; transform: translate(0, 0) scale(.95); }
+  50% { opacity: 1; transform: translate(15px, 27px) scale(.9); }
+  82% { opacity: 1; transform: translate(40px, 57px) scale(.78); }
+  100% { opacity: 0; transform: translate(53px, 84px) scale(.72); }
+}
+@media (max-width: 700px) {
+  .pitch-in-motion.motion-curveball .pitch-flight-ball { animation-name: pitch-curveball-flight-mobile; }
+  .pitch-in-motion.motion-changeup .pitch-flight-ball { animation-name: pitch-changeup-flight-mobile; }
+}
+@keyframes pitch-curveball-flight-mobile {
+  0% { opacity: 1; transform: translate(0, 0) scale(.95); }
+  35% { opacity: 1; transform: translate(12px, 27px) scale(.86); }
+  70% { opacity: 1; transform: translate(49px, 43px) scale(.78); }
+  100% { opacity: 0; transform: translate(42px, 73px) scale(.72); }
+}
+@keyframes pitch-changeup-flight-mobile {
+  0% { opacity: 1; transform: translate(0, 0) scale(.95); }
+  50% { opacity: 1; transform: translate(13px, 23px) scale(.9); }
+  82% { opacity: 1; transform: translate(32px, 50px) scale(.78); }
+  100% { opacity: 0; transform: translate(42px, 73px) scale(.72); }
+}
 
 /* Ballpark detail: upper deck, roof line, concourse, and fuller fan sections. */
 .upper-stands { top: 54px; height: 130px; background-image: repeating-linear-gradient(90deg, transparent 0 30px, rgba(197, 198, 172, .18) 30px 32px), repeating-linear-gradient(180deg, rgba(211, 217, 191, .18) 0 2px, transparent 2px 13px), repeating-linear-gradient(180deg, rgba(8, 22, 31, .83) 0 4px, transparent 4px 18px), linear-gradient(180deg, #46514f, #293b3d 48%, #1b2a30); }

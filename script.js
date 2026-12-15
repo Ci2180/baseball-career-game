@@ -77,11 +77,12 @@ function updatePlayerIdentity() {
   $("#batter-name").textContent = battingForPlayer() ? playerShortName().toUpperCase() : "M. WILSON";
 }
 
-function animatePitcher() {
+function animatePitcher(pitchName = "Fastball") {
   const scene = $(".stadium-scene");
-  scene.classList.remove("pitch-in-motion");
+  ["pitch-in-motion", "motion-fastball", "motion-curveball", "motion-changeup"].forEach((className) => scene.classList.remove(className));
   void scene.offsetWidth;
   scene.classList.add("pitch-in-motion");
+  scene.classList.add(`motion-${pitchName.toLowerCase()}`);
 }
 
 function animateBatter() {
@@ -190,8 +191,8 @@ function render() {
 }
 
 function deliverPitch() {
-  animatePitcher();
   const pitchType = weightedPick(PITCH_TYPES);
+  animatePitcher(pitchType.name);
   const location = weightedPick(PITCH_LOCATIONS);
   game.pitchName = pitchType.name;
   game.currentPitch = { ...pitchType, location };
@@ -412,7 +413,7 @@ function swing(timing = "onTime") {
 }
 
 function pitch(pitchName) {
-  animatePitcher();
+  animatePitcher(pitchName);
   game.pitchName = pitchName;
   game.stats.battersFaced += 1;
   const pitchRoll = Math.random();
